@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:id="login_page" xmlns="http://javafx.com/javafx/25"
+            fx:controller="main.java.controller.login_page">
+    <center>
+        <HBox>
+            <StackPane fx:id="logo_holder" styleClass="anchor_logo" stylesheets="@../css/logo.css" HBox.hgrow="ALWAYS">
+
+                <ImageView fx:id="logo" fitWidth="150" preserveRatio="true">
+                    <Image url="@../images/hwu_logo.png" />
+                </ImageView>
+            </StackPane>
+
+            <StackPane fx:id="login_box" styleClass="sign_in_anchor_pane" stylesheets="@../css/logo.css" HBox.hgrow="ALWAYS">
+
+                <VBox alignment="CENTER" maxWidth="420" spacing="14">
+
+                    <Label text="Sign in" textFill="#424346">
+                        <font>
+                            <Font name="Bodoni MT Condensed Bold" size="36" />
+                        </font>
+                    </Label>
+
+                    <GridPane hgap="10" vgap="15">
+
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="35" />
+                            <ColumnConstraints percentWidth="65" />
+                        </columnConstraints>
+
+                        <Label text="Email" GridPane.rowIndex="0">
+                            <font>
+                                <Font name="Bodoni MT Condensed Bold" size="18" />
+                            </font>
+                        </Label>
+
+                        <Label text="Password" GridPane.rowIndex="1">
+                            <font>
+                                <Font name="Bodoni MT Condensed Bold" size="18" />
+                            </font>
+                        </Label>
+
+                        <TextField fx:id="email_field" onInputMethodTextChanged="#email_check" onKeyPressed="#email_field_key_pressed" GridPane.columnIndex="1" />
+
+                        <PasswordField fx:id="password_field" onKeyPressed="#password_key_pressed" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+               <Label fx:id="erro_label" disable="true" text="Label" textFill="#ec2020" wrapText="true">
+                  <font>
+                     <Font name="Bodoni MT" size="12.0" />
+                  </font>
+               </Label>
+
+                    <Button fx:id="login" maxWidth="100" mnemonicParsing="false" onAction="#login_mouse_clicked" onKeyPressed="#login_key_pressed" styleClass="login_button" text="Login">
+                        <font>
+                            <Font name="Bodoni MT Condensed Bold" size="17" />
+                        </font>
+                    </Button>
+
+                </VBox>
+
+            </StackPane>
+
+        </HBox>
+    </center>
+
+</BorderPane>

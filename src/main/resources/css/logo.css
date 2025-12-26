@@ -1,0 +1,12 @@
+.anchor_logo{
+-fx-background-color:rgba(26, 49, 83, 0.723)
+}
+.sign_in_anchor_pane{
+    -fx-background-color:rgba(45, 80, 126, 0.755)
+}
+.error{
+-fx-border-color:red}
+.login_button:hover{
+    -fx-background-color:rgba(22, 26, 119, 0.677);
+    -fx-color:blue;
+}
