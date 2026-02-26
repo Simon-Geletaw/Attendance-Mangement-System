@@ -18,6 +18,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import main.java.model.Teacher;
 import main.java.service.Authentication;
 
 import java.io.IOException;
@@ -115,11 +116,14 @@ public class login_page {
        if(check_email_validation(email_field)&check_password_validation(password_field)){
            auth.emailProperty().bindBidirectional(email_field.textProperty());
            auth.passwordProperty().bindBidirectional(password_field.textProperty());
-            if(auth.authentication(connection)){
+           Teacher teaches = auth.authentication(connection);
+            if(teaches.getTeacher_id()!=null){
                 email_field.getStyleClass().remove(".error");
-                FXMLLoader teacher_view = new FXMLLoader(getClass().getResource("/main/resources/fxml/teacher_attendance.fxml"));
-                Parent root = teacher_view.load();
-                Scene teacher_scene= new Scene(root);
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/main/resources/fxml/teacher_attendance.fxml"));
+                Parent root = loader.load();
+                teacher_view controller_teacher = loader.getController();
+                controller_teacher.set_connection(connection,teaches);
+               Scene teacher_scene= new Scene(root);
                 stage.setScene(teacher_scene);
                 System.out.println(stage.getWidth());
                 stage.setMaximized(true);

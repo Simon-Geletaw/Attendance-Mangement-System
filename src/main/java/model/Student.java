@@ -1,4 +1,4 @@
-package main.java.DOM;
+package main.java.model;
 import java.lang.String;
 
 import javafx.beans.property.SimpleIntegerProperty;

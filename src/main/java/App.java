@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 import main.java.controller.login_page;
+import main.java.controller.teacher_view;
 import main.java.service.DB_Conn;
 import java.sql.Connection;
 import java.sql.SQLException;
